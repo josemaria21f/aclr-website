@@ -1,416 +1,243 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ACLR Mobility</title>
-  <link rel="alternate" hreflang="es" href="https://aclrmobility.com/" />
-  <link rel="alternate" hreflang="en" href="https://aclrmobility.com/en/" />
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-  <!-- Font Awesome (reemplaza TU_KIT_ID con tu propio Kit ID) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <!-- Hoja de estilos -->
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" type="image/png" href="favicon.png" />
-
-  <style>
-
-     .menu-toggle {
-      background: none;
-      border: none;
-      font-size: 1.6rem;
-      color: var(--color-primary);
-      cursor: pointer;
-      display: none;
-    }
-
-    @media (max-width: 768px) {
-      
-      .logo-nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        position: relative;
-        width: 100%;
-      }
-      .menu-toggle {
-        display: block;
-        z-index: 11;
-      }
-      .main-nav {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        right: 0;
-        background: white;
-        padding: 1rem;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        border-radius: 8px;
-        z-index: 10;
-        min-width: 200px;
-        align-items: flex-start;
-      }
-
-      .main-nav.active {
-        display: flex;
-      }
-
-      .main-nav a {
-        padding: 0.5rem 0;
-        text-align: left;
-        width: 100%;
-      }
-
-      .main-nav a.btn-primary {
-        text-align: center;
-      }
-    }
-    
-    .tarjetas-servicios {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-    .tarjeta {
-      background-color: white;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      overflow: hidden;
-      width: 320px;
-      transition: transform 0.3s ease;
-    }
-    .tarjeta:hover {
-      transform: translateY(-5px);
-    }
-    .tarjeta img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-    }
-    .tarjeta h3 {
-      font-family: 'Poppins', sans-serif;
-      font-size: 1.3rem;
-      margin: 1rem;
-    }
-    .tarjeta p {
-      font-size: 1rem;
-      color: #555;
-      padding: 0 1rem 1.5rem;
-    }
-    .tabs {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-    .tab-button {
-      background-color: #eee;
-      border: none;
-      padding: 0.7rem 1.5rem;
-      border-radius: 20px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background-color 0.3s;
-    }
-    .tab-button.active {
-      background-color: #0066cc;
-      color: white;
-    }
-    .tab-content {
-      display: none;
-    }
-    .tab-content.active {
-      display: block;
-    }
-  </style>
-<script>
-  function mostrarTab(tabId, event) {
-    const tabs = document.querySelectorAll('.tab-content');
-    const buttons = document.querySelectorAll('.tab-button');
-    tabs.forEach(tab => tab.classList.remove('active'));
-    buttons.forEach(btn => btn.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    event.target.classList.add('active');
-  }
-
-  document.addEventListener("DOMContentLoaded", function () {
-    document.querySelector('.tab-button.active')?.click();
-
-    const toggle = document.querySelector(".menu-toggle");
-    const nav = document.querySelector(".main-nav");
-
-    if (toggle && nav) {
-      toggle.addEventListener("click", function (e) {
-        e.stopPropagation(); // para que no se cierre en el mismo clic
-        nav.classList.toggle("active");
-      });
-
-      // Esta parte cierra el menú si se hace clic en cualquier parte
-      document.addEventListener("click", function () {
-        if (nav.classList.contains("active")) {
-          nav.classList.remove("active");
-        }
-      });
-    }
-  });
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACLR Mobility | Compraventa de vehículos entre empresas en Europa</title>
+<meta name="description" content="Compramos y vendemos vehículos entre empresas de toda Europa: renting, remarketing y marcas a precio neto con IVA deducible. Brokerage y consultoría para el sector.">
+<link rel="canonical" href="https://aclrmobility.com/">
+<link rel="alternate" hreflang="es" href="https://aclrmobility.com/">
+<link rel="alternate" hreflang="en" href="https://aclrmobility.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://aclrmobility.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ACLR Mobility">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:title" content="ACLR Mobility · Tu socio en la compraventa de vehículos">
+<meta property="og:description" content="Compramos y vendemos vehículos entre empresas de toda Europa. Y ayudamos a compraventas y grupos del sector a comprar mejor.">
+<meta property="og:url" content="https://aclrmobility.com/">
+<meta property="og:image" content="https://aclrmobility.com/assets/img/og-aclr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e2240">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/img/campa-1920.webp" imagesrcset="/assets/img/campa-800.webp 800w, /assets/img/campa-1200.webp 1200w, /assets/img/campa-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"ACLR Mobility","url":"https://aclrmobility.com/","logo":"https://aclrmobility.com/assets/img/aclr-logo.png","email":"info@aclrmobility.com","description":"Compraventa B2B de vehículos, brokerage internacional y consultoría para el sector de la automoción en Europa.","areaServed":"Europe"}
 </script>
-
-  
-
 </head>
-<body id="top">
-<header class="topbar">
-  <div class="container">
-        <!-- Selector de idioma al lado del logo -->
-    <div class="menu-lang next-to-logo">
-      <span class="active">ES</span> | <a href="/en/">EN</a>
-    </div>
-    
-      <a href="#top" class="logo">
-        <img src="logo4 sin mob.png" alt="ACLR Mobility" />
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="/" aria-label="ACLR Mobility, inicio">
+      <img src="/assets/img/aclr-logo.png" alt="" width="194" height="96">
+      <span>MOBILITY</span>
     </a>
-      <button class="menu-toggle" aria-label="Abrir menú">
-        <i class="fas fa-bars"></i>
+    <nav class="main-nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#consultoria">Consultoría</a>
+      <a href="#como">Cómo trabajamos</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang"><span aria-current="true" lang="es">ES</span><a href="/en/" lang="en" hreflang="en" aria-label="English version">EN</a></div>
+      <a class="btn btn-primary" href="#contacto">Contacto</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Menú">
+        <svg class="i-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
-      <nav class="main-nav">
-        <a href="#servicios-toggle">Servicios</a>
-        <a href="#como-trabajamos">Cómo trabajamos</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#valores">Valores</a>
-        <a href="/stock/">Stock</a>
-        <a href="#contacto" class="btn-primary">Contáctanos</a>
-      </nav>
-    
-    
+    </div>
   </div>
+  <nav class="mobile-panel" id="menu-movil" aria-label="Menú móvil">
+    <a href="#servicios">Servicios</a>
+    <a href="#consultoria">Consultoría</a>
+    <a href="#como">Cómo trabajamos</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+    <div class="lang"><span aria-current="true" lang="es">Español</span><a href="/en/" lang="en" hreflang="en">English</a></div>
+  </nav>
 </header>
-<section class="hero-home">
-  <div class="container hero-inner two-columns">
 
-    <div class="hero-text">
-      <h1>Acelera tu empresa de automoción con soluciones hechas para ti</h1>
-      <p>
-        <strong>Haz crecer tu negocio de automoción, sin perder el control:</strong>
-        Te acompañamos en todo el proceso de crecimiento de tu negocio.
-        Soluciones a tu medida, pensadas para tu equipo, tu ritmo y tus objetivos reales.
-      </p>
-      <a href="#contacto" class="btn-primary">Contáctanos</a>
-    </div>
-
-    <div class="hero-logo">
-      <img src="logo4 con mob.png" alt="ACLR Mobility logo" />
-    </div>
-
-  </div>
-</section>
-
-
-
-
-<section id="servicios-toggle" class="servicios-toggle">
-  <div class="container">
-    <h2 class="titulo-servicios">Nuestros Servicios</h2>
-
-    <div class="tabs-wrapper">
-      <div class="tabs">
-        <button class="tab-button active" onclick="mostrarTab('consultoria', event)">Consultoría</button>
-        <button class="tab-button" onclick="mostrarTab('brokerage', event)">Brokerage</button>
-      </div>
-    </div>
-
-    <div id="brokerage" class="tab-content active">
-      <div class="tarjetas-servicios">
-        <div class="tarjeta">
-          <img src="compra.jpg" alt="Compra">
-          <h3>Compra</h3>
-          <p>Te trasladamos las mejores oportunidades para abastecer tu negocio, de origen nacional o europeo. Trabajamos con proveedores de confianza y con coches 100% revisados.</p>
+<main id="contenido">
+  <section class="hero" id="top">
+    <img class="hero-img" src="/assets/img/campa-1920.webp" srcset="/assets/img/campa-800.webp 800w, /assets/img/campa-1200.webp 1200w, /assets/img/campa-1920.webp 1920w" sizes="100vw" width="1920" height="1279" alt="" fetchpriority="high">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <h1>Tu socio en la compraventa de vehículos.</h1>
+        <p class="hero-lead">Compramos y vendemos vehículos entre empresas de toda Europa. Y ayudamos a compraventas y grupos del sector a comprar mejor, con más margen y menos trabajo manual.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-white" href="#contacto">Contacta con nosotros</a>
+          <a class="link-arrow" href="#servicios">Conoce nuestros servicios →</a>
         </div>
-        <div class="tarjeta">
-          <img src="venta.jpg" alt="Venta">
-          <h3>Venta</h3>
-          <p>Buscamos clientes nacionales e internacionales para tu stock, mejorando tu rotación y aumentando tus ingresos. Además, nos encargamos de todo el proceso por ti.</p>
-        </div>
-        <div class="tarjeta">
-          <img src="logística.png" alt="Logística">
-          <h3>Logística</h3>
-          <p>Nos ocupamos de cada detalle: transporte nacional e internacional, gestión documental y seguimiento en tiempo real. Para que tus vehículos lleguen a su destino sin complicaciones.</p>
-        </div>
+        <p class="hero-trust">Trabajamos con fabricantes, empresas de renting y compraventas de toda Europa.</p>
       </div>
-    </div>
-
-    <div id="consultoria" class="tab-content">
-      <div class="tarjetas-servicios">
-        <div class="tarjeta">
-          <img src="consultoria estrategica.jpg" alt="Consultoría">
-          <h3>Consultoría estratégica</h3>
-          <p>Impulsamos tu empresa con nuevas oportunidades de negocio, optimizamos costes e ingresos y perfeccionamos tus modelos operativos, alineando cada paso con tu estrategia comercial</p>
-        </div>
-        <div class="tarjeta">
-          <img src="automatización.jpeg" alt="Automatización">
-          <h3>Digitalización</h3>
-          <p>Desarrollamos soluciones digitales que integran tus flujos, automatizan tareas y eliminan trabajo duplicado, reduciendo errores y potenciando el crecimiento de tu empresa.</p>
-        </div>
-        
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-<section id="como-trabajamos" class="steps-horizontal">
-  <div class="section-header">
-    <h2>Cómo trabajamos</h2>
-    <p class="intro">Nuestra metodología combina análisis, tecnología y acompañamiento para generar mejoras reales y sostenibles desde el primer día.</p>
-  </div>
-
-  <div class="timeline-wrapper">
-    <div class="timeline">
-      <div class="step-h">
-        <div class="circle">1</div>
-        <h3>Auditoría rápida</h3>
-        <p>Analizamos tus procesos actuales y detectamos oportunidades de mejora sin interrumpir la operativa.</p>
-      </div>
-      <div class="step-h">
-        <div class="circle">2</div>
-        <h3>Automatización práctica</h3>
-        <p>Digitalizamos flujos clave: compras, pricing, seguimiento y reportes con herramientas accesibles.</p>
-      </div>
-      <div class="step-h">
-        <div class="circle">3</div>
-        <h3>Seguimiento y evolución</h3>
-        <p>Te acompañamos tras la implementación para garantizar mejoras medibles y escalables.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-
-<section id="nosotros" class="nosotros-final">
-  <div class="container">
-    <h2>Expertos en automoción y procesos digitales</h2>
-    
-    <p class="intro">
-      Más de 10 años transformando empresas del sector de automoción, tanto tradicionales como digitales.
-      Sabemos cómo optimizar operaciones, automatizar flujos y diseñar modelos de compra, pricing y venta rentables.
-    </p>
-
-    <div class="bloques-nosotros">
-      <div class="bloque">
-        <h4>Digitalización eficaz</h4>
-        <p>Automatizamos procesos manuales y mejoramos la eficiencia sin interrumpir tu operativa diaria...</p>
-      </div>
-      <div class="bloque">
-        <h4>Compras & estrategia</h4>
-        <p>Optimizamos costes, márgenes y proveedores. Aplicamos modelos de control económico...</p>
-      </div>
-      <div class="bloque">
-        <h4>Modelos de venta modernos</h4>
-        <p>Desde el pricing hasta el enfoque comercial. Adaptamos tu negocio con modelos...</p>
-      </div>
-    </div>
-
-    <p class="cierre">
-      Aportamos visión técnica, experiencia operativa y capacidad de ejecución.
-      Entendemos tus retos, hablamos tu idioma y construimos contigo soluciones reales, adaptadas a tu día a día.
-    </p>
-  </div>
-</section>
-
-
-
-  <section id="valores" class="valores">
-  <div class="container">
-    <h2>Nuestros valores</h2>
-    <p class="intro">
-      Sabemos lo que cuesta confiar en un partner externo. Por eso nuestros valores no son promesas vacías: son prácticas que aplicamos en cada cliente, desde el primer día.
-    </p>
-    <div class="valores-grid">
-      <div class="valor">
-        <div class="icon"><i class="fas fa-users"></i></div>
-        <h4>Compromiso auténtico</h4>
-        <p>Trabajamos como parte de tu equipo: cercanos, directos y siempre orientados a resultados.</p>
-      </div>
-      <div class="valor">
-        <div class="icon"><i class="fas fa-lightbulb"></i></div>
-        <h4>Innovación práctica</h4>
-        <p>Aplicamos solo tecnología que genera impacto real. Nada de humo: soluciones que funcionan.</p>
-      </div>
-      <div class="valor">
-        <div class="icon"><i class="fas fa-trophy"></i></div>
-        <h4>Orientación al éxito</h4>
-        <p>Cada paso que damos está alineado con tus objetivos. Medimos, ajustamos y volvemos a medir.</p>
-      </div>
-      <div class="valor">
-        <div class="icon"><i class="fas fa-eye"></i></div>
-        <h4>Transparencia total</h4>
-        <p>Informes claros, sin letra pequeña. Sabes en todo momento qué se está haciendo y por qué.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contacto" class="contacto">
-  <div class="contacto-container">
-    
-    <div class="contacto-info">
-      <h2>Contáctanos</h2>
-      <p>¿Quieres saber cómo podemos ayudarte? Escríbenos y te responderemos en 24 h.</p>
-      
-      <div class="contacto-datos">
-        <div class="dato">
-          <span class="icon">📧</span>
-          <a href="mailto:info@aclrmobility.com">info@aclrmobility.com</a>
-        </div>
-
-
-      </div>
-    </div>
-
-    <form class="formulario-contacto" action="https://formspree.io/f/abcd1234" method="POST">
-      <input type="text" name="nombre" placeholder="Tu nombre" required />
-      <input type="email" name="email" placeholder="Tu correo electrónico" required />
-      <textarea name="mensaje" placeholder="¿En qué podemos ayudarte?" required></textarea>
-      <button type="submit" class="btn-primary">🚀 Enviar mensaje</button>
-    </form>
-
-  </div>
-</section>
-
-
-  <section class="cta-final">
-    <div class="cta-container">
-      <h2>¿Listo para acelerar tu negocio?</h2>
-      <p>Impulsa tus ventas, digitaliza tu gestión y mejora tus resultados con ACLR Mobility.</p>
-      <a href="#contacto" class="btn-primary">Reserva tu diagnóstico</a>
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-logo">ACLR Mobility</div>
-      <nav class="footer-nav">
-        <a href="#servicios">Servicios</a>
-        <a href="/stock/">Stock</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-      <div class="footer-info">
-        <p>&copy; 2025 ACLR Mobility. Todos los derechos reservados.</p>
-        <p>📧 <a href="mailto:info@aclrmobility.com">info@aclrmobility.com</a></p>
+  <section class="wrap pledges" aria-label="Nuestros compromisos">
+    <ul class="pledges-card">
+      <li class="pledge">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div><strong>Respuesta rápida</strong><span>Sin esperas ni rodeos.</span></div>
+      </li>
+      <li class="pledge">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+        <div><strong>Transparencia</strong><span>Precio neto, IVA deducible y papeles completos.</span></div>
+      </li>
+      <li class="pledge">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <div><strong>Un solo interlocutor</strong><span>De la primera conversación al cierre.</span></div>
+      </li>
+      <li class="pledge">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <div><strong>Discreción</strong><span>Cada operación, con total confidencialidad.</span></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap services" id="servicios">
+    <div class="sec-head">
+      <p class="eyebrow">Servicios</p>
+      <h2 class="sec-title">Compraventa y brokerage de vehículos</h2>
+    </div>
+    <div class="services-grid">
+      <article class="card-featured">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+        <h3>Vendemos a profesionales</h3>
+        <p>Vehículos de renting, remarketing y marcas, siempre a precio neto y con IVA deducible.</p>
+        <a class="btn" href="#contacto" data-motivo="Acceso al stock">Solicita acceso a nuestro stock →</a>
+      </article>
+      <div class="services-side">
+        <article class="card">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0066cc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          <div><h3>Compramos tu stock</h3><p>Hacemos oferta en firme por lotes de vehículos y nos ocupamos de la retirada, el transporte y los papeles.</p></div>
+        </article>
+        <article class="card">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0066cc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4"/><path d="M20 16H6l4 4"/></svg>
+          <div><h3>Brokerage internacional</h3><p>Te ayudamos a comprar o a vender vehículos en cualquier país de Europa: localizamos, negociamos y coordinamos el transporte y la documentación.</p></div>
+        </article>
       </div>
     </div>
-  </footer>
+  </section>
 
+  <section class="consulting on-navy" id="consultoria">
+    <div class="wrap consulting-in">
+      <div class="consulting-copy">
+        <p class="eyebrow">Consultoría y tecnología</p>
+        <h2>Compramos y gestionamos mejor. Te ayudamos a hacer lo mismo.</h2>
+        <p class="consulting-lead">Antes de ofrecerlo, lo probamos en nuestra propia operativa. Ayudamos a compraventas y empresas B2B a comprar con más criterio y a ordenar su operativa, con la tecnología que usamos cada día.</p>
+        <p class="consulting-note">Para compraventas, grupos de trading y empresas B2B de cualquier tamaño, compren donde compren.</p>
+        <a class="btn btn-white" href="#contacto" data-motivo="Consultoría">Hablemos de tu operativa</a>
+      </div>
+      <ul class="benefits">
+        <li><span class="num" aria-hidden="true">01</span><div><strong>Compras con datos, no a ojo</strong><span>Sabes qué comprar, a qué precio y cuándo es mejor dejarlo pasar.</span></div></li>
+        <li><span class="num" aria-hidden="true">02</span><div><strong>Menos Excel y menos correo</strong><span>Listados, ofertas y documentos en un mismo sitio.</span></div></li>
+        <li><span class="num" aria-hidden="true">03</span><div><strong>Toda tu operativa bajo control</strong><span>De la compra al cobro, sin perder el hilo de ninguna operación.</span></div></li>
+      </ul>
+    </div>
+  </section>
 
+  <section class="how" id="como">
+    <div class="wrap how-in">
+      <div class="sec-head">
+        <p class="eyebrow">Cómo trabajamos</p>
+        <h2 class="sec-title">Tres principios en cada operación</h2>
+      </div>
+      <ol class="principles">
+        <li><span class="big" aria-hidden="true">01</span><h3>El mercado, antes que la intuición</h3><p>Cada decisión parte de lo que pasa de verdad en el mercado europeo: precios, demanda y rotación.</p></li>
+        <li><span class="big" aria-hidden="true">02</span><h3>Relaciones que se repiten</h3><p>Buscamos proveedores y clientes con los que trabajar cada mes, no operaciones sueltas.</p></li>
+        <li><span class="big" aria-hidden="true">03</span><h3>De principio a fin</h3><p>Nos ocupamos de la negociación, el transporte y la documentación hasta cerrar cada operación.</p></li>
+      </ol>
+    </div>
+  </section>
 
+  <section class="wrap about" id="nosotros">
+    <div>
+      <p class="eyebrow">Nosotros</p>
+      <h2>Una compraventa que opera cada día.</h2>
+    </div>
+    <p class="about-text">Combinamos la operativa diaria de compraventa con tecnología propia. Por eso respondemos con criterio en poco tiempo y podemos trabajar con volumen.</p>
+  </section>
 
+  <section class="wrap contact" id="contacto">
+    <div class="contact-box">
+      <div class="contact-copy">
+        <h2>Hablemos.</h2>
+        <p class="contact-lead">Escríbenos o déjanos tus datos y te contactamos. Siempre te contesta una persona.</p>
+        <a class="mail-tile" href="mailto:info@aclrmobility.com">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <span><span class="t1">Escríbenos</span><span class="t2">info@aclrmobility.com</span></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <form class="call-form" id="form-contacto" novalidate
+        data-email="info@aclrmobility.com"
+        data-subject="Contacto desde la web"
+        data-lbl-interest="Me interesa"
+        data-lbl-name="Nombre"
+        data-lbl-contact="Teléfono o email"
+        data-msg-missing="Déjanos tu nombre y un teléfono o email para poder contactarte."
+        data-msg-ok="Se ha abierto tu correo con el mensaje preparado: solo falta enviarlo. Si no se ha abierto, escríbenos a {email}."
+        data-msg-copy="Copiar el mensaje"
+        data-msg-copied="Mensaje copiado">
+        <div>
+          <h3 class="f-title">¿Prefieres que te llamemos?</h3>
+          <p class="f-sub">Elige qué necesitas, déjanos un dato y te contactamos nosotros.</p>
+        </div>
+        <fieldset>
+          <legend class="sr-only">¿Qué necesitas?</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="motivo" value="Comprar vehículos" checked><span>Comprar vehículos</span></label>
+            <label class="pill"><input type="radio" name="motivo" value="Acceso al stock"><span>Acceso al stock</span></label>
+            <label class="pill"><input type="radio" name="motivo" value="Vender vehículos"><span>Vender vehículos</span></label>
+            <label class="pill"><input type="radio" name="motivo" value="Consultoría"><span>Consultoría</span></label>
+            <label class="pill"><input type="radio" name="motivo" value="Brokerage"><span>Brokerage</span></label>
+          </div>
+        </fieldset>
+        <div class="fields">
+          <label class="field">Tu nombre<input type="text" name="nombre" autocomplete="name" required></label>
+          <label class="field">Tu teléfono o email<input type="text" name="contacto" autocomplete="email" inputmode="email" required></label>
+        </div>
+        <button class="btn btn-primary" type="submit">Que me contacten</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <img src="/assets/img/aclr-logo-blanco.png" alt="ACLR Mobility" width="330" height="200" loading="lazy">
+    <nav class="footer-nav" aria-label="Pie de página">
+      <a href="#servicios">Servicios</a>
+      <a href="#consultoria">Consultoría</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+      <a href="/en/" lang="en" hreflang="en">English</a>
+    </nav>
+    <div class="footer-meta">
+      <p>© 2026 ACLR Mobility</p>
+      <p>Foto de cabecera: <a href="https://www.freepik.com" rel="noopener">Designed by Freepik</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=2" defer></script>
+<script>
+document.querySelectorAll('[data-motivo]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    var r = document.querySelector('#form-contacto input[value="' + a.dataset.motivo + '"]');
+    if (r) r.checked = true;
+  });
+});
+</script>
 </body>
 </html>
-
